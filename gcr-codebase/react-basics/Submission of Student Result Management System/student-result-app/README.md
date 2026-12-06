@@ -1,16 +1,43 @@
-# React + Vite
+# Student Result Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React app to add, view, edit and delete student results.
+Built with React (useState), JSON Server as the backend and the Fetch API.
 
-Currently, two official plugins are available:
+## How to run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install packages:
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Start JSON Server (keep this terminal open):
 
-## Expanding the Oxlint configuration
+```bash
+npm run server
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+3. In a second terminal, start the app:
+
+```bash
+npm run dev
+```
+
+4. Open http://localhost:5173 in the browser.
+
+## Features
+
+- Load students (button click, no useEffect)
+- Add, edit and delete a student
+- View full result details
+- Form validation for marks (0 to 100)
+
+## Folder structure
+
+- `db.json`: JSON Server database
+- `src/components/StudentList.jsx`: student table and action buttons
+- `src/components/StudentForm.jsx`: add and edit form
+- `src/components/StudentDetails.jsx`: read-only result details
+- `src/services/studentService.js`: all API calls (GET, POST, PUT, DELETE)
+- `src/App.jsx`: main states and screen switching
+- `src/index.jsx`: React entry point
